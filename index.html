@@ -31,9 +31,11 @@
           <h2>Oda kur</h2>
           <label class="etiket" for="turSecimi">Kaç cümle yazılsın?</label>
           <select id="turSecimi" class="girdi">
-            <option value="6">6 cümle (kısa)</option>
-            <option value="10" selected>10 cümle</option>
-            <option value="14">14 cümle (uzun)</option>
+            <option value="6">Kısa — 6 cümle</option>
+            <option value="10" selected>Normal — 10 cümle</option>
+            <option value="15">Uzun — 15 cümle</option>
+            <option value="20">Çok uzun — 20 cümle</option>
+            <option value="30">Destan — 30 cümle</option>
           </select>
           <button id="odaKurBtn" class="buton ana">Oda Kur</button>
         </div>
@@ -60,8 +62,29 @@
       <h2>Oyuncular</h2>
       <ul id="lobiOyunculari" class="oyuncu-listesi"></ul>
 
+      <!-- Hikâye uzunluğu: oda sahibi değiştirebilir -->
+      <div id="lobiAyar" hidden>
+        <label class="etiket" for="lobiTurSecimi">Hikâye uzunluğu</label>
+        <select id="lobiTurSecimi" class="girdi kisa-girdi">
+            <option value="6">Kısa — 6 cümle</option>
+            <option value="10">Normal — 10 cümle</option>
+            <option value="15">Uzun — 15 cümle</option>
+            <option value="20">Çok uzun — 20 cümle</option>
+            <option value="30">Destan — 30 cümle</option>
+        </select>
+      </div>
+
+      <!-- Daha önce oyun oynandıysa partinin genel durumu -->
+      <div id="lobiParti" hidden>
+        <h2>Parti liderlik tablosu</h2>
+        <table class="tablo" id="lobiPartiTablosu"></table>
+      </div>
+
       <p id="lobiBilgi" class="mesaj"></p>
-      <button id="baslatBtn" class="buton ana" hidden>Oyunu Başlat</button>
+      <div class="butonlar">
+        <button id="baslatBtn" class="buton ana" hidden>Oyunu Başlat</button>
+        <button id="lobidenCikBtn" class="buton">Partiden Çık</button>
+      </div>
     </section>
 
     <!-- ========== 3) OYUN EKRANI ========== -->
@@ -102,19 +125,28 @@
     <section id="sonucEkrani" class="ekran" hidden>
       <h1>Hikâyemiz</h1>
       <div id="tamHikaye" class="hikaye"></div>
+      <div class="butonlar">
+        <button id="okuBtn" class="buton kucuk">Sesli Oku</button>
+        <button id="kopyalaBtn" class="buton kucuk">Kopyala</button>
+      </div>
 
       <h2>Kim ne yazdı?</h2>
       <ol id="sonucListesi" class="cumle-listesi"></ol>
 
-      <h2>Puan tablosu</h2>
-      <ol id="puanTablosu" class="puan-tablosu"></ol>
+      <!-- Bu hikâyede alınan puanlar -->
+      <h2>Bu hikâyenin puanları</h2>
+      <p id="kazananYazisi" class="kazanan"></p>
+      <table class="tablo" id="oyunTablosu"></table>
 
-      <div class="butonlar">
-        <button id="okuBtn" class="buton">Sesli Oku</button>
-        <button id="kopyalaBtn" class="buton">Kopyala</button>
-        <button id="yeniOyunBtn" class="buton ana" hidden>Yeni Hikâye</button>
-      </div>
+      <!-- Partideki tüm oyunların toplamı -->
+      <h2>Parti liderlik tablosu</h2>
+      <table class="tablo" id="partiTablosu"></table>
+
       <p id="sonucBilgi" class="mesaj"></p>
+      <div class="butonlar">
+        <button id="devamBtn" class="buton ana">Partiden Devam Et</button>
+        <button id="cikBtn" class="buton">Partiden Çık</button>
+      </div>
     </section>
 
   </main>

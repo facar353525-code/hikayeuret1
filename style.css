@@ -377,19 +377,62 @@ h2 {
   margin-left: 6px;
 }
 
-/* Puan tablosu */
-.puan-tablosu {
-  padding-left: 22px;
-  font-size: 1.1rem;
+/* ===== LİDERLİK TABLOLARI ===== */
+.tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  margin-top: 4px;
 }
 
-.puan-tablosu li {
-  line-height: var(--satir);
-}
-
-.puan-tablosu li:first-child {
+.tablo th {
+  text-align: left;
+  font-size: 0.8rem;
   font-weight: 700;
+  color: var(--soluk);
+  border-bottom: 2px solid var(--murekkep);
+  padding: 6px 8px;
+}
+
+.tablo td {
+  padding: 0 8px;
+  height: var(--satir);
+  border-bottom: 1px dashed #d8d2c4;
+}
+
+.tablo .sayi {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Birinci sıradaki oyuncu mürekkep rengiyle ve kalın */
+.tablo tr.lider td {
   color: var(--murekkep);
+  font-weight: 700;
+}
+
+/* Kendi satırını kolay bul */
+.tablo tr.ben td:nth-child(2)::after {
+  content: " (sen)";
+  font-size: 0.75rem;
+  color: var(--soluk);
+  font-weight: 400;
+}
+
+.kazanan {
+  font-family: "Caveat", cursive;
+  font-size: 1.6rem;
+  color: var(--murekkep);
+  margin-bottom: 4px;
+}
+
+.kisa-girdi {
+  max-width: 280px;
+}
+
+.buton.secili {
+  background: rgba(31, 60, 136, 0.12);
+  cursor: default;
 }
 
 /* ===== BİLDİRİM ===== */
