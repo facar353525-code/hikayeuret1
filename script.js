@@ -260,7 +260,7 @@ function ekranHafizasiniSifirla() {
 // =====================================================
 function odaKur() {
   benimAdim = cevabiTemizle($("adGirdisi").value).slice(0, 16);
-  if (!benimAdim) return girisMesaji("Önce adını yaz.", true);
+  if (!benimAdim) return girisMesaji("Önce takma adını yaz.", true);
 
   girisMesaji("Oda kuruluyor…");
   const kod = kodUret();
@@ -529,7 +529,7 @@ function turSayisiniDegistir() {
 function odayaKatil() {
   benimAdim = cevabiTemizle($("adGirdisi").value).slice(0, 16);
   const kod = $("kodGirdisi").value.trim().toUpperCase();
-  if (!benimAdim) return girisMesaji("Önce adını yaz.", true);
+  if (!benimAdim) return girisMesaji("Önce takma adını yaz.", true);
   if (kod.length !== 4) return girisMesaji("Oda kodu 4 harfli olmalı.", true);
 
   girisMesaji("Odaya bağlanılıyor…");
@@ -1013,7 +1013,7 @@ $("cikBtn").addEventListener("click", cikButonu);
 const adrestekiKod = new URLSearchParams(location.search).get("oda");
 if (adrestekiKod) {
   $("kodGirdisi").value = adrestekiKod.toUpperCase();
-  girisMesaji("Oda kodu dolduruldu. Adını yazıp Katıl'a bas.");
+  girisMesaji("Oda kodu dolduruldu. Takma adını yazıp Katıl'a bas.");
 }
 
 // Sayfa kapanırken bağlantıyı düzgünce kapat
