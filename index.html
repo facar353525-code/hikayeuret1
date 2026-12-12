@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hikâye Zinciri</title>
+
+  <!-- El yazısı (Caveat) ve okunaklı (Nunito) yazı tipleri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="defter">
+
+    <!-- ========== 1) GİRİŞ EKRANI ========== -->
+    <section id="girisEkrani" class="ekran">
+      <h1>Hikâye Zinciri</h1>
+      <p class="aciklama">
+        Arkadaşlarınla sırayla cümlelerdeki boşlukları doldurun.
+        Her cevap bir sonraki cümleyi başlatır, sonunda ortaya hep birlikte yazdığınız bir hikâye çıkar.
+      </p>
+
+      <label class="etiket" for="adGirdisi">Adın</label>
+      <input id="adGirdisi" class="girdi" type="text" maxlength="16" placeholder="ör. Furkan" autocomplete="off">
+
+      <div class="iki-sutun">
+        <div class="kutu">
+          <h2>Oda kur</h2>
+          <label class="etiket" for="turSecimi">Kaç cümle yazılsın?</label>
+          <select id="turSecimi" class="girdi">
+            <option value="6">6 cümle (kısa)</option>
+            <option value="10" selected>10 cümle</option>
+            <option value="14">14 cümle (uzun)</option>
+          </select>
+          <button id="odaKurBtn" class="buton ana">Oda Kur</button>
+        </div>
+
+        <div class="kutu">
+          <h2>Odaya katıl</h2>
+          <label class="etiket" for="kodGirdisi">Oda kodu</label>
+          <input id="kodGirdisi" class="girdi kod-girdi" type="text" maxlength="4" placeholder="ABCD" autocomplete="off">
+          <button id="katilBtn" class="buton">Katıl</button>
+        </div>
+      </div>
+
+      <p id="girisMesaji" class="mesaj"></p>
+    </section>
+
+    <!-- ========== 2) BEKLEME ODASI (LOBİ) ========== -->
+    <section id="lobiEkrani" class="ekran" hidden>
+      <h1>Bekleme Odası</h1>
+      <p class="aciklama">Arkadaşlarına bu kodu ver ya da bağlantıyı gönder:</p>
+
+      <div class="oda-kodu" id="odaKodu">----</div>
+      <button id="linkKopyalaBtn" class="buton kucuk">Bağlantıyı kopyala</button>
+
+      <h2>Oyuncular</h2>
+      <ul id="lobiOyunculari" class="oyuncu-listesi"></ul>
+
+      <p id="lobiBilgi" class="mesaj"></p>
+      <button id="baslatBtn" class="buton ana" hidden>Oyunu Başlat</button>
+    </section>
+
+    <!-- ========== 3) OYUN EKRANI ========== -->
+    <section id="oyunEkrani" class="ekran" hidden>
+      <div class="ust-bilgi">
+        <span id="turBilgisi">Cümle 1 / 10</span>
+        <span id="siraBilgisi"></span>
+      </div>
+
+      <!-- Yazılmış cümleler + şu anki boşluklu cümle -->
+      <div class="hikaye">
+        <span id="gecmisCumleler"></span>
+        <span id="aktifCumle"></span>
+      </div>
+
+      <p id="ipucu" class="ipucu"></p>
+
+      <h2>Oyuncular</h2>
+      <ul id="oyunOyunculari" class="oyuncu-listesi yatay"></ul>
+    </section>
+
+    <!-- ========== 4) PUANLAMA EKRANI ========== -->
+    <section id="puanEkrani" class="ekran" hidden>
+      <h1>Hikâye bitti! Şimdi puanla</h1>
+      <p class="aciklama">
+        Arkadaşlarının yazdığı her cevaba 1 ile 5 arasında yıldız ver. Kendi cevaplarını puanlayamazsın.
+      </p>
+
+      <!-- Her cümle: metin + yazan kişi + yıldızlar -->
+      <ol id="puanListesi" class="cumle-listesi"></ol>
+
+      <button id="puanGonderBtn" class="buton ana">Puanlarımı Gönder</button>
+      <p id="puanBilgi" class="mesaj"></p>
+      <button id="sonucGosterBtn" class="buton kucuk" hidden>Beklemeden sonuçları göster</button>
+    </section>
+
+    <!-- ========== 5) SONUÇ EKRANI ========== -->
+    <section id="sonucEkrani" class="ekran" hidden>
+      <h1>Hikâyemiz</h1>
+      <div id="tamHikaye" class="hikaye"></div>
+
+      <h2>Kim ne yazdı?</h2>
+      <ol id="sonucListesi" class="cumle-listesi"></ol>
+
+      <h2>Puan tablosu</h2>
+      <ol id="puanTablosu" class="puan-tablosu"></ol>
+
+      <div class="butonlar">
+        <button id="okuBtn" class="buton">Sesli Oku</button>
+        <button id="kopyalaBtn" class="buton">Kopyala</button>
+        <button id="yeniOyunBtn" class="buton ana" hidden>Yeni Hikâye</button>
+      </div>
+      <p id="sonucBilgi" class="mesaj"></p>
+    </section>
+
+  </main>
+
+  <!-- Kısa bildirimler (ör. "Kopyalandı") -->
+  <div id="bildirim" class="bildirim"></div>
+
+  <!-- PeerJS: tarayıcılar arasında sunucusuz bağlantı kuran kütüphane -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
