@@ -102,6 +102,18 @@
 
       <p id="ipucu" class="ipucu"></p>
 
+      <!-- Tepki butonları: sırası gelmeyen oyuncular yazan kişiye tepki gönderir -->
+      <div id="tepkiPaneli" class="tepki-paneli" hidden>
+        <button class="tepki-buton" data-tepki="destan">Destan mı yazıyorsun?</button>
+        <button class="tepki-buton emoji" data-tepki="gul" title="Gül">😂</button>
+
+        <button class="tepki-buton" data-tepki="hadi">Hadi la!</button>
+        <button class="tepki-buton emoji" data-tepki="sinir" title="Sinirlen">😡</button>
+
+        <button class="tepki-buton" data-tepki="bozan">Hikâyeyi bozan kişi!</button>
+        <button class="tepki-buton emoji" data-tepki="agla" title="Ağla">😭</button>
+      </div>
+
       <h2>Oyuncular</h2>
       <ul id="oyunOyunculari" class="oyuncu-listesi yatay"></ul>
     </section>
@@ -153,6 +165,9 @@
 
   <!-- Kısa bildirimler (ör. "Kopyalandı") -->
   <div id="bildirim" class="bildirim"></div>
+
+  <!-- Gönderilen tepkiler burada yukarı doğru uçarak görünür -->
+  <div id="tepkiAlani" class="tepki-alani"></div>
 
   <!-- PeerJS: tarayıcılar arasında sunucusuz bağlantı kuran kütüphane -->
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>

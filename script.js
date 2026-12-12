@@ -182,6 +182,19 @@ let puanlananOyun = null;
 let cizilenCumleSayisi = 0;
 let cizilenAktifAnahtar = "";
 
+// Tepki butonları. Ağ üzerinden sadece kısa kod (ör. "hadi") gönderilir,
+// böylece kimse butonlarda olmayan bir yazı gönderemez.
+const TEPKILER = {
+  destan: { yazi: "Destan mı yazıyorsun?", emoji: false },
+  hadi:   { yazi: "Hadi la!",              emoji: false },
+  bozan:  { yazi: "Hikâyeyi bozan kişi!",  emoji: false },
+  gul:    { yazi: "😂", emoji: true },
+  sinir:  { yazi: "😡", emoji: true },
+  agla:   { yazi: "😭", emoji: true }
+};
+const TEPKI_BEKLEME = 1200;  // bir oyuncu bu kadar milisaniyede en fazla 1 tepki gönderebilir
+let sonTepkiZamanlari = {};  // (sadece oda sahibi) oyuncuId -> son tepki zamanı
+
 
 // =====================================================
 // 3) YARDIMCI FONKSİYONLAR
@@ -326,6 +339,8 @@ function misafirMesaji(oyuncuId, mesaj) {
     puanlarGeldi(oyuncuId, mesaj.puanlar);
   } else if (mesaj.tip === "devam") {
     devamEtmekIstiyor(oyuncuId);
+  } else if (mesaj.tip === "tepki") {
+    tepkiGeldi(oyuncuId, mesaj.kod);
   }
 }
 
@@ -546,6 +561,8 @@ function odayaKatil() {
       if (mesaj.tip === "durum") {
         durum = mesaj.durum;
         ekraniCiz();
+      } else if (mesaj.tip === "tepki") {
+        tepkiGoster(mesaj);
       }
     });
     odaBaglantisi.on("close", () => {
@@ -731,6 +748,7 @@ function oyunuCiz() {
   ekraniGoster("oyunEkrani");
   const siradaki = durum.oyuncular[durum.siraIndex];
   const benimSiram = siradaki && siradaki.id === benimId;
+  $("tepkiPaneli").hidden = benimSiram; // yazan kişi kendine tepki göndermez
 
   $("turBilgisi").textContent = "Cümle " + (durum.cumleler.length + 1) + " / " + durum.turSayisi;
   $("siraBilgisi").textContent = benimSiram ? "Sıra sende!" : "Sıra: " + (siradaki ? siradaki.ad : "-");
@@ -942,7 +960,64 @@ function sonucuCiz() {
 
 
 // =====================================================
-// 8) SESLİ OKUMA, KOPYALAMA
+// 8) TEPKİLER ("Hadi la!", 😂 ...)
+// =====================================================
+
+// Butona basınca: tepkiyi oda sahibine gönder, butonları kısa süre kilitle
+function tepkiGonder(kod) {
+  const butonlar = document.querySelectorAll(".tepki-buton");
+  butonlar.forEach(b => (b.disabled = true));
+  setTimeout(() => butonlar.forEach(b => (b.disabled = false)), TEPKI_BEKLEME);
+
+  if (odaSahibiMiyim) {
+    tepkiGeldi(benimId, kod);
+  } else if (odaBaglantisi && odaBaglantisi.open) {
+    odaBaglantisi.send({ tip: "tepki", kod: kod });
+  }
+}
+
+// (Oda sahibi) Bir tepki gelince kontrol edip herkese iletir
+function tepkiGeldi(oyuncuId, kod) {
+  if (!durum || durum.asama !== "oyun" || !TEPKILER[kod]) return;
+
+  const oyuncu = durum.oyuncular.find(o => o.id === oyuncuId);
+  if (!oyuncu) return;
+
+  // Çok hızlı art arda gelen tepkileri yok say (spam koruması)
+  const simdi = Date.now();
+  if (simdi - (sonTepkiZamanlari[oyuncuId] || 0) < TEPKI_BEKLEME - 200) return;
+  sonTepkiZamanlari[oyuncuId] = simdi;
+
+  // Tepkiler oyunun kalıcı durumuna eklenmez, sadece anlık olarak gönderilir
+  const olay = { tip: "tepki", kod: kod, ad: oyuncu.ad };
+  for (const id in misafirler) {
+    if (misafirler[id].open) misafirler[id].send(olay);
+  }
+  tepkiGoster(olay);
+}
+
+// Tepkiyi ekranda aşağıdan yukarı uçan bir balon olarak gösterir
+function tepkiGoster(olay) {
+  const tepki = TEPKILER[olay.kod];
+  if (!tepki) return;
+
+  const balon = document.createElement("div");
+  balon.className = "tepki-balon" + (tepki.emoji ? " emoji" : "");
+  balon.textContent = tepki.yazi;
+
+  const kimden = document.createElement("small");
+  kimden.textContent = olay.ad; // textContent: isim HTML olarak çalıştırılmaz
+  balon.appendChild(kimden);
+
+  // Ekranın rastgele bir yerinden çıksın
+  balon.style.left = (15 + Math.random() * 70) + "%";
+  $("tepkiAlani").appendChild(balon);
+  balon.addEventListener("animationend", () => balon.remove());
+}
+
+
+// =====================================================
+// 9) SESLİ OKUMA, KOPYALAMA
 // =====================================================
 function tamHikayeMetni() {
   return durum.cumleler.map(cumleMetni).join(" ");
@@ -991,7 +1066,7 @@ function baglantiyiKopyala() {
 
 
 // =====================================================
-// 9) BAŞLANGIÇ: butonları bağla
+// 10) BAŞLANGIÇ: butonları bağla
 // =====================================================
 $("odaKurBtn").addEventListener("click", odaKur);
 $("katilBtn").addEventListener("click", odayaKatil);
@@ -1008,6 +1083,9 @@ $("okuBtn").addEventListener("click", sesliOku);
 $("kopyalaBtn").addEventListener("click", hikayeyiKopyala);
 $("devamBtn").addEventListener("click", devamButonu);
 $("cikBtn").addEventListener("click", cikButonu);
+document.querySelectorAll(".tepki-buton").forEach(buton => {
+  buton.addEventListener("click", () => tepkiGonder(buton.dataset.tepki));
+});
 
 // Bağlantıyla gelindiyse (ör. sayfa.html?oda=ABCD) kodu otomatik doldur
 const adrestekiKod = new URLSearchParams(location.search).get("oda");

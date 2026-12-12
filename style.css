@@ -435,6 +435,106 @@ h2 {
   cursor: default;
 }
 
+/* ===== TEPKİ BUTONLARI ===== */
+/* 2 sütun: solda yazılı tepkiler alt alta, sağda emojiler */
+.tepki-paneli {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 6px 8px;
+  margin-top: 18px;
+}
+
+.tepki-paneli[hidden] {
+  display: none;
+}
+
+.tepki-buton {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  padding: 6px 14px;
+  border: 1.5px solid var(--murekkep);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--murekkep);
+  transition: background 0.15s, transform 0.1s;
+}
+
+.tepki-buton:hover {
+  background: rgba(31, 60, 136, 0.08);
+}
+
+.tepki-buton:active {
+  transform: scale(0.94);
+}
+
+.tepki-buton.emoji {
+  font-size: 1.2rem;
+  padding: 2px 10px;
+  text-align: center;
+}
+
+/* Art arda basılmasın diye kısa bekleme sırasında soluk */
+.tepki-buton:disabled {
+  opacity: 0.4;
+  cursor: wait;
+}
+
+/* Uçan tepkiler */
+.tepki-alani {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* altındaki butonlara tıklamayı engellemesin */
+  overflow: hidden;
+  z-index: 20;
+}
+
+.tepki-balon {
+  position: absolute;
+  bottom: 90px;
+  transform: translateX(-50%);
+  background: var(--murekkep);
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 14px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  animation: uc 3s ease-out forwards;
+}
+
+.tepki-balon small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* Emoji tepkisi: arka plansız, büyük emoji */
+.tepki-balon.emoji {
+  background: none;
+  box-shadow: none;
+  color: var(--murekkep);
+  font-size: 2.6rem;
+  text-align: center;
+  line-height: 1;
+}
+
+.tepki-balon.emoji small {
+  font-size: 0.8rem;
+  opacity: 1;
+}
+
+@keyframes uc {
+  0%   { opacity: 0; transform: translate(-50%, 20px) scale(0.6); }
+  15%  { opacity: 1; transform: translate(-50%, 0) scale(1.05); }
+  25%  { transform: translate(-50%, -20px) scale(1); }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -320px); }
+}
+
 /* ===== BİLDİRİM ===== */
 .bildirim {
   position: fixed;
