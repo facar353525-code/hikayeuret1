@@ -9,10 +9,10 @@
   --kagit: #fffef8;         /* defter yaprağı */
   --cizgi: #d3deec;         /* yatay defter çizgileri */
   --kenar: #e5a3a3;         /* soldaki kırmızı kenar çizgisi */
-  --murekkep: #1f3c88;      /* tükenmez kalem mavisi */
+  --murekkep: #b22222;     /* tükenmez kalem kırmızısııı */
   --yazi: #2d2d2d;          /* normal yazı */
   --soluk: #7a7a7a;         /* açıklamalar */
-  --satir: 34px;            /* bir defter satırının yüksekliği */
+  --satir: 34px;            /* defter satırının yüksekliği */
 }
 
 * {

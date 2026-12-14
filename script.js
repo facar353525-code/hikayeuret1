@@ -188,9 +188,14 @@ const TEPKILER = {
   destan: { yazi: "Destan mı yazıyorsun?", emoji: false },
   hadi:   { yazi: "Hadi la!",              emoji: false },
   bozan:  { yazi: "Hikâyeyi bozan kişi!",  emoji: false },
+ hoca:   { yazi: "Mehmet Hocam Kral Adam <3", emoji: false },
+  yalaka: { yazi: "Yalakalık yapma lan!", emoji: false },
+  yavas:  { yazi: "Okuldaki Bilgisayarlar Daha Yavaş! Biraz Hızlı Ol!", emoji: false },
   gul:    { yazi: "😂", emoji: true },
+
   sinir:  { yazi: "😡", emoji: true },
   agla:   { yazi: "😭", emoji: true }
+
 };
 const TEPKI_BEKLEME = 1200;  // bir oyuncu bu kadar milisaniyede en fazla 1 tepki gönderebilir
 let sonTepkiZamanlari = {};  // (sadece oda sahibi) oyuncuId -> son tepki zamanı

@@ -20,16 +20,16 @@
       <h1>Hikâye Zinciri</h1>
       <p class="aciklama">
         Arkadaşlarınla sırayla cümlelerdeki boşlukları doldurun.
-        Her cevap bir sonraki cümleyi başlatır, sonunda ortaya hep birlikte yazdığınız bir hikâye çıkar.
+        Her cevap bir sonraki cümleyi başlatır; sonunda hep birlikte yazdığınız bir hikâye ortaya çıkar. Oyun sonunda en komik kelimeyi yazanları puanlamayı unutma!!!
       </p>
 
       <label class="etiket" for="adGirdisi">Takma adın</label>
-      <input id="adGirdisi" class="girdi" type="text" maxlength="16" placeholder="Takma Adınız" autocomplete="off">
+      <input id="adGirdisi" class="girdi" type="text" maxlength="16" placeholder="Takma Adınızı bu alana giriniz" autocomplete="off">
 
       <div class="iki-sutun">
         <div class="kutu">
-          <h2>Oda kur</h2>
-          <label class="etiket" for="turSecimi">Kaç cümle yazılsın?</label>
+          <h2>Oda oluştur</h2>
+          <label class="etiket" for="turSecimi">Kaç cümle olsun?</label>
           <select id="turSecimi" class="girdi">
             <option value="6">Kısa — 6 cümle</option>
             <option value="10" selected>Normal — 10 cümle</option>
@@ -54,7 +54,7 @@
     <!-- ========== 2) BEKLEME ODASI (LOBİ) ========== -->
     <section id="lobiEkrani" class="ekran" hidden>
       <h1>Bekleme Odası</h1>
-      <p class="aciklama">Arkadaşlarına bu kodu ver ya da bağlantıyı gönder:</p>
+      <p class="aciklama">Arkadaşlarına bu kodu ver ya da bağlantıyı gönder böylece beraber oynayabilirsin.</p>
 
       <div class="oda-kodu" id="odaKodu">----</div>
       <button id="linkKopyalaBtn" class="buton kucuk">Bağlantıyı kopyala</button>
@@ -62,7 +62,7 @@
       <h2>Oyuncular</h2>
       <ul id="lobiOyunculari" class="oyuncu-listesi"></ul>
 
-      <!-- Hikâye uzunluğu: oda sahibi değiştirebilir -->
+      <!-- Hikâye uzunluğu: sadece oda sahibi değiştirebilir -->
       <div id="lobiAyar" hidden>
         <label class="etiket" for="lobiTurSecimi">Hikâye uzunluğu</label>
         <select id="lobiTurSecimi" class="girdi kisa-girdi">
@@ -75,6 +75,7 @@
       </div>
 
       <!-- Daha önce oyun oynandıysa partinin genel durumu -->
+
       <div id="lobiParti" hidden>
         <h2>Parti liderlik tablosu</h2>
         <table class="tablo" id="lobiPartiTablosu"></table>
@@ -88,6 +89,7 @@
     </section>
 
     <!-- ========== 3) OYUN EKRANI ========== -->
+
     <section id="oyunEkrani" class="ekran" hidden>
       <div class="ust-bilgi">
         <span id="turBilgisi">Cümle 1 / 10</span>
@@ -105,6 +107,9 @@
       <!-- Tepki butonları: sırası gelmeyen oyuncular yazan kişiye tepki gönderir -->
       <div id="tepkiPaneli" class="tepki-paneli" hidden>
         <button class="tepki-buton" data-tepki="destan">Destan mı yazıyorsun?</button>
+<button class="tepki-buton" data-tepki="hoca">Mehmet Hocam Kral Adam <3 </button>
+<button class="tepki-buton" data-tepki="yalaka">Yalakalık yapma lan!</button>
+<button class="tepki-buton" data-tepki="yavas">Okuldaki Bilgisayarlar Daha Yavaş! Biraz Hızlı Ol!</button>
         <button class="tepki-buton emoji" data-tepki="gul" title="Gül">😂</button>
 
         <button class="tepki-buton" data-tepki="hadi">Hadi la!</button>
